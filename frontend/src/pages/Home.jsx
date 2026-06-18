@@ -1,6 +1,5 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import image1 from '../assets/image1.jpg'
 const Home = () => {
 
   const navigate = useNavigate();
@@ -51,11 +50,11 @@ const Home = () => {
             </div>
 
             <div className="col-md-6 text-center">
-              <img
-                src={image1}
+            <img
+                src="/image1.jpg"
                 alt="Event"
                 className="img-fluid rounded shadow"
-              />
+            />
             </div>
 
           </div>
