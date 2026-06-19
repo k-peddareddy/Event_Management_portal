@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../api";
 
 const Dashboard = () => {
 
@@ -22,20 +22,20 @@ const Dashboard = () => {
 
         try {
 
-            const createdResponse = await axios.get(
-                `http://localhost:7000/api/dashboard/events-created/${user._id}`
+            const createdResponse = await api.get(
+                `/api/dashboard/events-created/${user._id}`
             );
 
-            const registeredResponse = await axios.get(
-                `http://localhost:7000/api/dashboard/events-registered/${user._id}`
+            const registeredResponse = await api.get(
+                `/api/dashboard/events-registered/${user._id}`
             );
 
-            const participantsResponse = await axios.get(
-                `http://localhost:7000/api/dashboard/total-participants/${user._id}`
+            const participantsResponse = await api.get(
+                `/api/dashboard/total-participants/${user._id}`
             );
 
-            const upcomingResponse = await axios.get(
-                `http://localhost:7000/api/dashboard/upcoming-events/${user._id}`
+            const upcomingResponse = await api.get(
+                `/api/dashboard/upcoming-events/${user._id}`
             );
 
             setEventsCreated(

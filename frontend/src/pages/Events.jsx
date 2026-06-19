@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../api";
 import { useNavigate } from "react-router-dom";
 
 const Events = () => {
@@ -20,8 +20,8 @@ const Events = () => {
 
         try {
 
-            const response = await axios.get(
-                "http://localhost:7000/api/event/all"
+            const response = await api.get(
+                "/api/event/all"
             );
 
             setEvents(response.data);

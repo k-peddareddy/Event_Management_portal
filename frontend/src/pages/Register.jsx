@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import axios from 'axios';
+import api from "../api";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 const Register = () => {
@@ -17,10 +17,10 @@ const Register = () => {
     };
 
     try {
-      const response = await axios.post(
-        "http://localhost:7000/api/register",
+      const response = await api.post(
+        "/api/register",
         userData
-      );
+    );
 
       toast.success(response.data.message);
 

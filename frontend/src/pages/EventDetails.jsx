@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../api";
 import { useParams, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 const EventDetails = () => {
@@ -20,8 +20,8 @@ const EventDetails = () => {
 
         try {
 
-            const response = await axios.get(
-                `http://localhost:7000/api/event/${id}`
+            const response = await api.get(
+                `/api/event/${id}`
             );
 
             setEvent(response.data);

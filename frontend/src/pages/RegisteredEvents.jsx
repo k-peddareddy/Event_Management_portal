@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../api";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 const RegisteredEvents = () => {
@@ -22,8 +22,8 @@ const RegisteredEvents = () => {
 
         try {
 
-            const response = await axios.get(
-                `http://localhost:7000/api/registration/user/${user._id}`
+            const response = await api.get(
+                `/api/registration/user/${user._id}`
             );
 
             setRegistrations(response.data);
@@ -41,8 +41,8 @@ const RegisteredEvents = () => {
 
         try {
 
-            const response = await axios.delete(
-                `http://localhost:7000/api/registration/delete/${id}`
+            const response = await api.delete(
+                `/api/registration/delete/${id}`
             );
 
             toast.success(response.data.message);

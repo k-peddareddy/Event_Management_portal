@@ -1,5 +1,5 @@
 import React, { useContext, useState } from 'react';
-import axios from 'axios';
+import api from "../api";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from '../context/AuthContext';
 import { toast } from "react-toastify";
@@ -23,10 +23,10 @@ const Login = () => {
 
     try {
 
-      const response = await axios.post(
-        "http://localhost:7000/api/login",
+      const response = await api.post(
+        "/api/login",
         userData
-      );
+    );
 
       localStorage.setItem(
         "token",

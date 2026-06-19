@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../api";
 import { useParams } from "react-router-dom";
 
 const EventRegistrations = () => {
@@ -18,8 +18,8 @@ const EventRegistrations = () => {
 
         try {
 
-            const response = await axios.get(
-                `http://localhost:7000/api/registration/event/${id}`
+            const response = await api.get(
+                `/api/registration/event/${id}`
             );
 
             setRegistrations(response.data);

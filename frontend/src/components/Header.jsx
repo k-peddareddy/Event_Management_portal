@@ -1,5 +1,5 @@
 import React, { useContext } from "react";
-import axios from "axios";
+import api from "../api";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 import { toast } from "react-toastify";
@@ -13,9 +13,9 @@ const Header = () => {
 
     try {
 
-      const response = await axios.post(
-        "http://localhost:7000/api/logout"
-      );
+      const response = await api.post(
+        "/api/logout"
+    );
 
       localStorage.removeItem("token");
       localStorage.removeItem("user");
